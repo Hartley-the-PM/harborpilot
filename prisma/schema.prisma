@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum VesselType {
+  SAILBOAT
+  MOTORBOAT
+  FISHING
+  CARGO
+  OTHER
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  vessels   Vessel[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Vessel {
+  id        String           @id @default(cuid())
+  name      String
+  type      VesselType       @default(SAILBOAT)
+  length    Float?
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  positions VesselPosition[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+}
+
+model VesselPosition {
+  id        String   @id @default(cuid())
+  vesselId  String
+  vessel    Vessel   @relation(fields: [vesselId], references: [id], onDelete: Cascade)
+  latitude  Float
+  longitude Float
+  heading   Float?
+  speed     Float?
+  timestamp DateTime @default(now())
+
+  @@index([vesselId, timestamp])
+}

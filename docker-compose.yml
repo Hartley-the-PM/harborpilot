@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: harborpilot-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: harborpilot
+      POSTGRES_PASSWORD: harborpilot
+      POSTGRES_DB: harborpilot
+    ports:
+      - '5434:5432'
+    volumes:
+      - harborpilot-data:/var/lib/postgresql/data
+
+volumes:
+  harborpilot-data:

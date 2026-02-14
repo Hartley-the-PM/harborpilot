@@ -11,6 +11,22 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        navy: {
+          900: "#0a1628",
+          800: "#0f1f38",
+          700: "#152a48",
+          600: "#1b3558",
+        },
+        teal: {
+          DEFAULT: "#00d2ff",
+          dark: "#00a8cc",
+          light: "#33dfff",
+        },
+        surface: "var(--surface)",
+        "surface-light": "var(--surface-light)",
+        border: "var(--border-color)",
+        accent: "var(--accent)",
+        "accent-muted": "var(--accent-muted)",
       },
     },
   },
